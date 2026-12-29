@@ -70,6 +70,12 @@ A HelixScreen update can put the original interface back. Do not reinstall LunaT
 
 This is a hobby project, provided without warranty. Please open an issue with your printer model, screen and log.
 
+## Support
+
+☕ LunaTouch is 100% free and always will be. If you'd like to support my work: https://paypal.me/mymusicminis
+
+Donations are entirely optional and don't unlock anything.
+
 ## Credits and licence
 
 LunaTouch is free software under the [GPL v3 or later](LICENSE), like HelixScreen.
