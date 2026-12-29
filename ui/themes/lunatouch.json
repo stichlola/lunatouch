@@ -1,0 +1,17 @@
+{
+  "name": "LunaTouch",
+  "dark": {
+    "screen_bg": "#0C1012", "overlay_bg": "#1B2225", "card_bg": "#222C30", "elevated_bg": "#364248", "border": "#3A464B",
+    "text": "#F2F5F6", "text_muted": "#AEBBC0", "text_subtle": "#84949A",
+    "primary": "#009BB9", "secondary": "#414E54", "tertiary": "#7FA8B5",
+    "info": "#4FC3D9", "success": "#3CC68A", "warning": "#F0A030", "danger": "#F0555A", "focus": "#222C30"
+  },
+  "light": {
+    "screen_bg": "#F1F4F5", "overlay_bg": "#FFFFFF", "card_bg": "#FFFFFF", "elevated_bg": "#E6ECEE", "border": "#D5DEE1",
+    "text": "#1A1A1A", "text_muted": "#55636A", "text_subtle": "#6F7E85",
+    "primary": "#007F98", "secondary": "#009BB9", "tertiary": "#4A7C8A",
+    "info": "#007F98", "success": "#1E8A5A", "warning": "#B86E00", "danger": "#CE1313", "focus": "#009BB9"
+  },
+  "border_radius_size": 5, "border_width": 1, "border_opacity": 60, "shadow_intensity": 0, "shadow_opa": 0, "shadow_offset_y": 2,
+  "widget_spacing": 1, "card_style": "separate", "button_style": "tonal", "button_radius_size": 4, "progress_style": "flat"
+}

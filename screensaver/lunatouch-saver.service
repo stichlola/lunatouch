@@ -1,0 +1,22 @@
+[Unit]
+Description=LunaTouch screensaver (real solar system)
+After=helixscreen.service
+
+[Service]
+Environment=LUNATOUCH_HELIX_SETTINGS=@SETTINGS@
+ExecStart=/usr/local/bin/lunatouch-saver
+ExecStopPost=/usr/local/bin/lunatouch-saver --cleanup
+Restart=always
+RestartSec=10
+Nice=19
+CPUSchedulingPolicy=idle
+IOSchedulingClass=idle
+MemoryMax=120M
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/run /var/lib/lunatouch
+PrivateNetwork=yes
+
+[Install]
+WantedBy=multi-user.target

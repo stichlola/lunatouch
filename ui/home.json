@@ -1,0 +1,101 @@
+{
+  "grid": "12x8",
+  "main_page_index": 0,
+  "next_page_id": 2,
+  "pages": [
+    {
+      "id": "main",
+      "widgets": [
+        {
+          "col": 0,
+          "colspan": 5,
+          "enabled": true,
+          "id": "printer_image",
+          "row": 0,
+          "rowspan": 6
+        },
+        {
+          "col": 5,
+          "colspan": 7,
+          "config": {
+            "layout_style": "detailed"
+          },
+          "enabled": true,
+          "id": "print_status",
+          "row": 0,
+          "rowspan": 6
+        },
+        {
+          "col": 0,
+          "colspan": 3,
+          "enabled": true,
+          "id": "temperature",
+          "row": 6,
+          "rowspan": 2
+        },
+        {
+          "col": 3,
+          "colspan": 3,
+          "enabled": true,
+          "id": "bed_temperature",
+          "row": 6,
+          "rowspan": 2
+        },
+        {
+          "col": -1,
+          "colspan": 2,
+          "enabled": false,
+          "id": "fan",
+          "row": -1,
+          "rowspan": 2,
+          "config": {
+            "fan": "fan"
+          }
+        },
+        {
+          "col": 6,
+          "colspan": 3,
+          "enabled": true,
+          "id": "led",
+          "row": 6,
+          "rowspan": 2,
+          "config": {
+            "led": "led main_led"
+          }
+        },
+        {
+          "col": -1,
+          "colspan": 2,
+          "enabled": false,
+          "id": "network",
+          "row": -1,
+          "rowspan": 2
+        },
+        {
+          "col": 9,
+          "colspan": 3,
+          "enabled": true,
+          "id": "notifications",
+          "row": 6,
+          "rowspan": 2
+        },
+        {
+          "col": -1,
+          "colspan": 8,
+          "enabled": false,
+          "id": "tips",
+          "row": -1,
+          "rowspan": 4
+        },
+        {
+          "col": -1,
+          "colspan": 2,
+          "enabled": false,
+          "id": "filament",
+          "row": -1,
+          "rowspan": 3
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+<?xml version="1.0"?><!-- SPDX-License-Identifier: GPL-3.0-or-later | Based on HelixScreen 1.1.5, (C) 2025-2026 356C LLC | Modified for LunaTouch, December 2026 -->
+<component><consts><px name="tool_action_btn_min_w" value="112"/></consts><styles></styles><api><prop name="row_height" type="string" default="#touch_target_min"/><prop name="load_height" type="string" default="#touch_target_min"/><prop name="length_height" type="string" default="#touch_target_min"/></api>
+  <view name="operations_group" extends="ui_card" width="100%" height="content" style_pad_all="#space_lg" scrollable="false" flex_flow="column" style_flex_main_place="center" style_pad_gap="#space_md"><style name="styles.surface"/>
+    <lv_obj name="operations_heading_row"
+            width="100%" height="content" hidden="true" style_pad_all="0" scrollable="false"><bind_flag_if cond="ui_is_portrait eq 0" flag="hidden"/><lv_obj name="operations_heading"
+              width="content" height="content" flex_flow="row" style_flex_cross_place="center" style_pad_all="0"
+              style_pad_gap="#space_sm" scrollable="false" clickable="false" align="left_mid"><icon src="swap_vertical" size="sm" variant="primary"/><text_small text="Operations" text_transform="none" style_translate_y="2" style_text_color="#text"/></lv_obj><lv_obj width="content"
+              height="content" flex_flow="row" style_flex_cross_place="center" style_pad_all="0"
+              style_pad_gap="#space_sm" style_bg_opa="0" style_border_width="0" scrollable="false" align="right_mid"><lv_obj name="operations_lanes_row"
+                width="content" height="#touch_target_min" flex_flow="row" style_flex_cross_place="center"
+                style_pad_all="0" style_pad_gap="#space_xxs" style_bg_opa="0" style_border_width="0"
+                style_radius="#border_radius" scrollable="false" clickable="true" hidden="true"><style name="styles.press_wash" selector="pressed"/><bind_flag_if cond="ui_is_portrait eq 0 or target_tool_multi_head eq 0" flag="hidden"/><event_cb trigger="clicked" callback="filament_manage_slots_cb"/><ams_mini_status name="operations_lanes"
+                           width="#filament_header_lanes_w" height="100%" bars_align="end" clickable="false"
+                           event_bubble="true"/><icon src="chevron_right" size="sm" style_text_font="ico_24" style_text_opa="150" variant="muted" clickable="false" event_bubble="true"/></lv_obj></lv_obj></lv_obj><lv_obj name="tool_card_row"
+            width="100%" height="content" flex_flow="row" style_flex_cross_place="center" style_pad_all="0"
+            style_pad_gap="#space_sm" style_bg_opa="0" style_border_width="0" scrollable="false" hidden="true"><bind_flag_if_eq subject="target_tool_multi_head" flag="hidden" ref_value="0"/><tool_target_row name="tool_target_cells" width="0" labels="_row" flex_grow="1"/><ui_button name="btn_target_tool_pickup" variant="secondary" style_bg_color="#elevated_bg"
+                 width="content" height="#touch_target_min" style_min_width="#tool_action_btn_min_w"
+                 style_pad_hor="#space_sm" icon="swap_horizontal" text="Pick up"
+                 moves_machine="true" hidden="true"><bind_flag_if_not_eq subject="filament_target_tool_action" flag="hidden" ref_value="1"/><event_cb trigger="clicked" callback="on_filament_target_tool_action"/></ui_button><ui_button name="btn_target_tool_park" variant="secondary" style_bg_color="#elevated_bg"
+                 width="content" height="#touch_target_min" style_min_width="#tool_action_btn_min_w"
+                 style_pad_hor="#space_sm" icon="eject" text="Park" moves_machine="true"
+                 hidden="true"><bind_flag_if_not_eq subject="filament_target_tool_action" flag="hidden" ref_value="2"/><event_cb trigger="clicked" callback="on_filament_target_tool_action"/></ui_button></lv_obj>
+    <lv_obj name="safety_warning" width="100%" height="content" style_pad_all="0" style_bg_opa="0" style_border_width="0" scrollable="false" flex_flow="row" style_flex_cross_place="center" style_flex_track_place="center" style_pad_gap="#space_sm"><bind_flag_if_eq subject="filament_safety_warning_visible" flag="hidden" ref_value="0"/><icon src="alert" size="sm" variant="warning"/><text_small width="0" flex_grow="1" bind_text="filament_safety_warning_text" long_mode="dots" max_lines="2" style_text_color="#text"/></lv_obj>
+    <lv_obj width="100%" height="56" style_pad_all="0" style_bg_opa="0" style_border_width="0" scrollable="false" flex_flow="row" style_pad_gap="#space_md"><ui_button name="btn_load"
+                 width="0" height="100%" style_pad_hor="#space_xxs" icon_fit="auto" flex_grow="1" icon="arrow_down"
+                 text="Load" bind_op_state="filament_op_load_state"><bind_state_if_eq subject="filament_safety_warning_visible" state="disabled" ref_value="1"/><bind_state_if_eq subject="filament_operation_in_progress" state="disabled" ref_value="1"/><bind_state_if_eq subject="filament_load_disabled" state="disabled" ref_value="1"/><event_cb trigger="clicked" callback="on_filament_load"/></ui_button><ui_button name="btn_unload" variant="secondary" style_bg_color="#elevated_bg"
+                 width="0" height="100%" style_pad_hor="#space_xxs" icon_fit="auto" flex_grow="1" icon="arrow_up"
+                 text="Unload" bind_op_state="filament_op_unload_state"><bind_state_if_eq subject="filament_safety_warning_visible" state="disabled" ref_value="1"/><bind_state_if_eq subject="filament_operation_in_progress" state="disabled" ref_value="1"/><bind_state_if_eq subject="filament_unload_disabled" state="disabled" ref_value="1"/><event_cb trigger="clicked" callback="on_filament_unload"/></ui_button></lv_obj>
+    <ui_button name="btn_pagina_estrusione" width="100%" height="56" style_pad_ver="0" variant="secondary" style_bg_color="#elevated_bg" icon="swap_vertical" text="Extrude"><subject_set_int_event trigger="clicked" subject="pag_filamento" value="1"/></ui_button>
+  </view>
+</component>

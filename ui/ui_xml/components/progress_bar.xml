@@ -1,0 +1,4 @@
+<?xml version="1.0"?><!-- SPDX-License-Identifier: GPL-3.0-or-later | Based on HelixScreen 1.1.5, (C) 2025-2026 356C LLC | Modified for LunaTouch, December 2026 --><component><api><prop name="bind_value" type="string" default=""/><prop name="min_value" type="string" default="0"/><prop name="max_value" type="string" default="100"/><prop name="value" type="string" default="0"/></api><view extends="lv_bar"
+        width="100%" height="#progress_bar_height" style_bg_color="#elevated_bg" style_bg_opa="255" style_border_width="0"
+        style_radius="4" min_value="$min_value" max_value="$max_value" value="$value"
+        bind_value="$bind_value" style_bg_color-indicator="#primary" style_bg_opa-indicator="255" style_radius-indicator="4"><event_cb trigger="draw_main_begin" callback="on_progress_bar_draw"/></view></component>

@@ -1,0 +1,3 @@
+<?xml version="1.0"?><!-- SPDX-License-Identifier: GPL-3.0-or-later | Based on HelixScreen 1.1.5, (C) 2025-2026 356C LLC | Modified for LunaTouch, December 2026 --><component><view extends="lv_obj"
+        width="100%" height="100%" style_pad_all="#space_lg" style_border_width="0" style_bg_opa="0" scrollable="false"
+        clickable="true" event_bubble="true"/></component>

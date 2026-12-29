@@ -1,0 +1,34 @@
+<?xml version="1.0"?><!-- SPDX-License-Identifier: GPL-3.0-or-later | Based on HelixScreen 1.1.5, (C) 2025-2026 356C LLC | Modified for LunaTouch, December 2026 --><component><styles><style name="manage_full" min_height="#button_height" pad_left="#space_md" pad_right="#space_md"/><style name="manage_compact"
+           min_height="#touch_target_min" min_width="#touch_target_min" pad_left="#space_sm" pad_right="#space_sm"/></styles><view name="spool_card"
+        extends="ui_card" width="100%" height="0" flex_grow="3" style_pad_all="#space_lg"
+        style_pad_gap="#space_sm" flex_flow="column" style_flex_main_place="start" style_flex_cross_place="start"><style name="styles.surface"/><if cond="ui_is_portrait eq 1"><lv_obj name="spool_card_header_row"
+            width="100%" height="content" style_pad_all="0" scrollable="false" flex_flow="row"
+            style_flex_main_place="start" style_flex_cross_place="center" style_pad_gap="#space_sm"><icon src="filament" size="sm" variant="primary"/><text_small translation_tag="Multi-Filament"
+                  bind_text="filament_card_title" text_transform="none" style_translate_y="2"
+                  style_text_color="#text"/></lv_obj><lv_obj name="spool_strip_row"
+            width="100%" height="content" style_pad_all="0" scrollable="false" flex_flow="row"
+            style_flex_main_place="start" style_flex_cross_place="center" style_pad_gap="#space_lg"><ui_button name="btn_temp_graph"
+                 width="#button_height" height="#button_height" icon="chart_line" variant="secondary"
+                 style_bg_color="#elevated_bg" style_margin_right="#space_lg"><bind_flag_if_eq subject="filament_graph_spacer" flag="hidden" ref_value="0"/><event_cb trigger="clicked" callback="filament_temp_graph_cb"/></ui_button><lv_obj name="ams_manage_row"
+              width="0" height="#filament_ams_row_h" flex_grow="1" style_pad_all="0" scrollable="false" flex_flow="row"
+              style_flex_main_place="space_between" style_flex_cross_place="center" style_pad_gap="#space_sm"
+              style_radius="#border_radius" clickable="true" hidden="true"><style name="styles.press_wash" selector="pressed"/><event_cb trigger="clicked" callback="filament_manage_slots_cb"/><ams_mini_status name="ams_mini_status"
+                         height="100%" flex_grow="1" bars_align="start" clickable="false" event_bubble="true"/><ui_button name="btn_manage_slots" width="content" height="content" style_pad_ver="0" text="Manage"><style name="manage_full"/><bind_style_if_eq name="manage_compact" subject="target_tool_multi_head" ref_value="1"/><bind_flag_if_eq subject="filament_side_band" flag="hidden" ref_value="1"/><event_cb trigger="clicked" callback="filament_manage_slots_cb"/></ui_button></lv_obj><lv_obj name="external_spool_row"
+              width="0" height="content" flex_grow="1" style_pad_all="0" scrollable="false" clickable="true"
+              flex_flow="row" style_flex_main_place="center" style_flex_cross_place="center" style_pad_gap="#space_sm"
+              hidden="true" style_radius="#border_radius"><style name="styles.press_wash" selector="pressed"/><event_cb trigger="clicked" callback="on_external_spool_edit"/><lv_obj name="external_spool_container"
+                width="48" height="48" style_pad_all="0" scrollable="false" clickable="false" event_bubble="true"/><lv_obj height="content"
+                flex_grow="1" style_pad_all="0" scrollable="false" flex_flow="column" style_flex_main_place="center"
+                style_flex_cross_place="start" style_pad_gap="#space_xxs" clickable="false" event_bubble="true"><text_body name="external_spool_material_label" text="No spool assigned" clickable="false" event_bubble="true"/><text_small name="external_spool_color_label" text="Tap to assign" clickable="false" event_bubble="true"/></lv_obj></lv_obj></lv_obj><else/>
+    <lv_obj name="spool_card_header_row" width="0" height="0" style_pad_all="0" style_bg_opa="0" style_border_width="0" scrollable="false" floating="true" clickable="false"/>
+    <lv_obj name="spool_strip_row" width="100%" height="0" flex_grow="1" style_pad_all="0" style_bg_opa="0" style_border_width="0" scrollable="false" flex_flow="column" style_flex_main_place="center" style_flex_cross_place="center">
+      <lv_obj name="ams_manage_row" width="100%" height="#filament_ams_row_h" style_pad_all="0" scrollable="false" flex_flow="row"
+              style_flex_main_place="space_between" style_flex_cross_place="center" style_flex_track_place="center" style_pad_gap="#space_sm"
+              style_radius="#border_radius" clickable="true" hidden="true"><style name="styles.press_wash" selector="pressed"/><event_cb trigger="clicked" callback="filament_manage_slots_cb"/><ams_mini_status name="ams_mini_status"
+                         height="100%" flex_grow="1" bars_align="start" clickable="false" event_bubble="true"/><ui_button name="btn_manage_slots" variant="secondary" style_bg_color="#elevated_bg" width="content" height="content" style_pad_ver="0" text="Manage"><style name="manage_full"/><bind_style_if_eq name="manage_compact" subject="target_tool_multi_head" ref_value="1"/><bind_flag_if_eq subject="filament_side_band" flag="hidden" ref_value="1"/><event_cb trigger="clicked" callback="filament_manage_slots_cb"/></ui_button></lv_obj>
+      <lv_obj name="external_spool_row" width="100%" height="100%" style_pad_all="0" style_bg_opa="0" style_border_width="0" scrollable="false" clickable="true" flex_flow="column" style_flex_main_place="center" style_flex_cross_place="center"
+              style_flex_track_place="center" style_pad_gap="#space_md" hidden="true" style_radius="#border_radius"><event_cb trigger="clicked" callback="on_external_spool_edit"/><lv_obj name="external_spool_container" width="48" height="48" style_transform_scale_x="400" style_transform_scale_y="400" style_transform_pivot_x="24" style_transform_pivot_y="24" style_margin_ver="13" style_pad_all="0" style_bg_opa="0" style_border_width="0" scrollable="false" clickable="false" event_bubble="true"/>
+        <lv_obj width="100%" height="content" style_pad_all="0" style_bg_opa="0" style_border_width="0" scrollable="false" flex_flow="column" style_pad_gap="0" clickable="false" event_bubble="true"><text_body name="external_spool_material_label" width="100%" text="No spool assigned" long_mode="dots" max_lines="1" style_text_align="center" clickable="false" event_bubble="true"/><text_small name="external_spool_color_label" width="100%" text="Tap to assign" long_mode="dots" style_text_align="center" clickable="false" event_bubble="true"/></lv_obj>
+      </lv_obj>
+      <ui_button name="btn_temp_graph" width="0" height="0" hidden="true"/>
+    </lv_obj></if></view></component>
