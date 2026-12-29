@@ -54,7 +54,7 @@ static float n3(float X,float Y,float Z){int i=floorf(X),j=floorf(Y),k=floorf(Z)
 static float fb(float a,float b,float c){return n3(a,b,c)*.5f+n3(a*2.03f+7,b*2.03f+7,c*2.03f+7)*.27f+n3(a*4.1f+3,b*4.1f+3,c*4.1f+3)*.15f+n3(a*8.3f,b*8.3f,c*8.3f)*.08f;}
 // ---- real planets ----
 typedef struct{const char*nome;V4 atm,date,n0,n1;float rp,a,L,Lc,w,e,ra,de,giro;int anelli;float km;}Skin;
-// colours | drawn radius | orbit: semi-major axis (AU), longitude and motion per century, perihelion, eccentricity | north pole (RA, dec) | spin | rings | real radius in km (JPL / IAU values)
+// colours | drawn radius (no longer used, see dress) | orbit: semi-major axis (AU), longitude and motion per century, perihelion, eccentricity | north pole (RA, dec) | spin | rings | real radius in km (JPL / IAU values)
 static const Skin SK[8]={
 {"Mercury",{.16,.15,.14},{214,205,196},{.05,.045,.05},{.06,.05,.03},200,.38710f,252.25032f,149472.67411f,77.45780f,.20564f,281.01f,61.41f,.00026f,0,2440},
 {"Venus",{.95,.75,.38},{240,216,164},{.1,.06,.03},{.12,.08,.04},248,.72334f,181.97910f,58517.81539f,131.60247f,.00678f,272.76f,67.16f,-.00006f,0,6052},
@@ -90,7 +90,7 @@ static void mappe(){const char*f=getenv("LUNATOUCH_MAPS");mfd=open(f?f:"/usr/loc
 static void init(){uint64_t s=7;for(int i=0;i<4096;i++){s=s*16807%2147483647;HT[i]=s/2147483647.f;}for(int i=0;i<=8192;i++)GM[i]=lroundf(255*powf(i/8192.f,.82f));
  for(int l=0;l<LN;l++)for(int i=0;i<TW;i++){float a=i*2*PI/TW,c=cosf(a),q=sinf(a);RT[l*TW+i]=255*cl(.62f+.2f*ss(.2f,.8f,n3(c*5+9,q*5+9,l*.9f+1))+.16f*ss(.7f,.85f,n3(c*15+20,q*15+20,l*5.1f+1)));}mappe();}
 
-// ---- solar system: real positions for today; distances and sizes keep their order but are compressed, or nothing would be visible ----
+// ---- solar system: real positions for today, true orbit distances; planet sizes follow one rule (km^0.29) that keeps their order but softens the differences ----
 #define F 420.f
 #define NS 3600
 #define DEG (PI/180)
@@ -98,7 +98,7 @@ static float sdir[NS][5],neb[65][129][2],LV[3],VM[3][3],Y0_,DCAM,ax[8][3][3],pos
 static inline void tov(const float*w,float*v){for(int k=0;k<3;k++)v[k]=VM[k][0]*w[0]+VM[k][1]*w[1]+VM[k][2]*w[2];}
 static void nrm(float*v){float l=1/sqrtf(v[0]*v[0]+v[1]*v[1]+v[2]*v[2]);v[0]*=l;v[1]*=l;v[2]*=l;}
 static void crs(const float*a,const float*b,float*c){c[0]=a[1]*b[2]-a[2]*b[1];c[1]=a[2]*b[0]-a[0]*b[2];c[2]=a[0]*b[1]-a[1]*b[0];}
-static float corta(float r){return powf(r,.42f);}
+static float corta(float r){return r;}
 static double secoli(){const char*t=getenv("LUNATOUCH_DATE");return((t?atof(t):time(0))/86400.-10957.5)/36525.;}
 static double dist(int n,double nu){const Skin*S=&SK[n];return S->a*(1-S->e*S->e)/(1+S->e*cos(nu));}
 static double vera(int n){const Skin*S=&SK[n];double M=fmod(S->L-S->w+S->Lc*secoli(),360)*M_PI/180,e=S->e,E=M;for(int i=0;i<6;i++)E-=(E-e*sin(E)-M)/(1-e*cos(E));return 2*atan2(sqrt(1+e)*sin(E/2),sqrt(1-e)*cos(E/2));}
@@ -117,7 +117,7 @@ static inline void dot(float x,float y,const float*c,float f,int st){if(st>1){in
  x-=.5f;y-=.5f;int i=floorf(x),j=floorf(y);if(i<0||j<0||i>=W-1||j>=H-1)return;float a=x-i,b=y-j;for(int k=0;k<4;k++){float w=((k&1)?a:1-a)*((k>>1)?b:1-b)*f,*o=stars[(j+(k>>1))*W+i+(k&1)];for(int c_=0;c_<3;c_++)o[c_]+=c[c_]*w;}}
 #define LIN(v) ({float qq_=(v)/255.f;qq_*(.55f+.45f*qq_);})
 static void sky(int st){const Skin*S=&SK[sk];for(int n=0;n<8;n++)punto(n,vera(n),pos[n]);float D0=hypotf(pos[sk][0],pos[sk][2]);DCAM=.4f*D0;Y0_=-(atan2f(-pos[sk][2],pos[sk][0])+DELTA)-PI/2;view();light();
- float zero[3]={0},su[3];proj(zero,su);int son=su[2]>.1f*DCAM;float sx=su[0],sy=su[1],sr=fminf(36,fmaxf(11,.085f*F/su[2]));
+ float zero[3]={0},su[3];proj(zero,su);int son=su[2]>.1f*DCAM;float sx=su[0],sy=su[1],sr=fminf(30,fmaxf(7,13*powf(2/su[2],.35f)));
  static float g[H/8+1][W/8+1][3];
  for(int j=0;j<=H/8;j++)for(int i=0;i<=W/8;i++){float a=(i*8-CX)/F,b=(CY-j*8)/F,l=1/sqrtf(a*a+b*b+1),x=l*(VM[0][0]*a+VM[1][0]*b-VM[2][0]),y=l*(VM[0][1]*a+VM[1][1]*b-VM[2][1]),z=l*(VM[0][2]*a+VM[1][2]*b-VM[2][2]);
   float u=(atan2f(z,x)/(2*PI)+1)*128,v=(.5f-asinf(y<-1?-1:y>1?1:y)/PI)*64;int J=v;if(J>63)J=63;float fv=v-J;int I=floorf(u);float fu=u-I;I&=127;float p=(neb[J][I][0]*(1-fu)+neb[J][I+1][0]*fu)*(1-fv)+(neb[J+1][I][0]*(1-fu)+neb[J+1][I+1][0]*fu)*fv,q=(neb[J][I][1]*(1-fu)+neb[J][I+1][1]*fu)*(1-fv)+(neb[J+1][I][1]*(1-fu)+neb[J+1][I+1][1]*fu)*fv;
@@ -132,7 +132,7 @@ static void sky(int st){const Skin*S=&SK[sk];for(int n=0;n<8;n++)punto(n,vera(n)
    float A=dx/sr,B=-dy/sr,z=sqrtf(fmaxf(0,1-A*A-B*B)),c[3]={1,.8f,.5f};if(k>0){int u=(int)((atan2f(z,A)/(2*PI)+1)*256)&255,v=(.5f-asinf(B<-1?-1:B>1?1:B)/PI)*128;uint8_t*q=pt[8][v>127?127:v][u];float l=asinf(B<-1?-1:B>1?1:B)*sr/4,w=.8f+.4f*fabsf(l-floorf(l)-.5f)*2;for(int n=0;n<3;n++)c[n]=(LIN(q[n])*.75f+(n==0?.5f:n==1?.34f:.12f))*w*(.75f+.3f*z);}
    o[0]=(o[0]+h)*(1-k)+k*c[0]*1.15f;o[1]=(o[1]+h*.74f)*(1-k)+k*c[1]*1.1f;o[2]=(o[2]+h*.4f)*(1-k)+k*c[2];}}
  int od[7],m=0;float pp[8][3];for(int n=0;n<8;n++){proj(pos[n],pp[n]);if(n!=sk)od[m++]=n;}for(int a=0;a<7;a++)for(int b=a+1;b<7;b++)if(pp[od[b]][2]>pp[od[a]][2]){int t=od[a];od[a]=od[b];od[b]=t;}
- for(int q_=0;q_<7;q_++){int n=od[q_];float*p=pp[n],x=p[0],y=p[1];if(p[2]<.8f*DCAM)continue;const Skin*T=&SK[n];float vis=ss(.8f,1.1f,p[2]/DCAM),R=fminf(42,fmaxf(4.5f,.042f*powf(T->km/6371,.55f)*F/p[2])),w[3]={-pos[n][0],0,-pos[n][2]},L[3],X[3],Pn[3],Z[3];tov(w,L);nrm(L);tov(ax[n][0],X);tov(ax[n][1],Pn);tov(ax[n][2],Z);
+ for(int q_=0;q_<7;q_++){int n=od[q_];float*p=pp[n],x=p[0],y=p[1];if(p[2]<.8f*DCAM)continue;const Skin*T=&SK[n];float vis=ss(.8f,1.1f,p[2]/DCAM),R=fminf(30,fmaxf(2.2f,6*powf(T->km/6371,.45f)*powf(3/p[2],.3f))),w[3]={-pos[n][0],0,-pos[n][2]},L[3],X[3],Pn[3],Z[3];tov(w,L);nrm(L);tov(ax[n][0],X);tov(ax[n][1],Pn);tov(ax[n][2],Z);
   int t=T->anelli;float ex=t?RE[t]:1,nz=fabsf(Pn[2])<.04f?(Pn[2]<0?-.04f:.04f):Pn[2];int B_=R*ex+2;if(x<-B_||y<-B_||x>W+B_||y>H+B_)continue;float lc=fmaxf(1.6f*st,R/7);
   for(int j=((int)y-B_)&~1;j<y+B_;j+=st)if(j>=0&&j<H)for(int i=((int)x-B_)&~1;i<x+B_;i+=st)if(i>=0&&i<W){float a=(i+.5f*st-x)/R,b=(y-j-.5f*st)/R,q=a*a+b*b;if(q>(ex+.3f)*(ex+.3f))continue;float mm=sqrtf(q),z=q<1?sqrtf(1-q):0,*o=stars[j*W+i],K=cl((1-mm)*R/st+.5f)*vis,rc[4]={0};int fr=0;
    if(t){float s=-(Pn[0]*a+Pn[1]*b)/nz,r=sqrtf(q+s*s);fr=s>0;ringat(t,r,fminf(.3f,.6f*st/R*(fabsf(s)/(r*fabsf(nz))+1)),rc);if(t==1){for(int c=0;c<4;c++)rc[c]*=vis;}else for(int c=0;c<4;c++)rc[c]*=.8f*vis;}
@@ -164,7 +164,7 @@ static void build(int st){sky(st);lunafai();rn=0;const Skin*S=&SK[sk];const int 
  for(int j=0;j<H;j+=st)for(int i=0;i<W;i+=st){int o=j*W+i;float a=(i+.5f*st-CX)/RP,b=(CY-j-.5f*st)/RP,c0=stars[o][0],c1=stars[o][1],c2=stars[o][2],q=a*a+b*b,m=sqrtf(q);
   if(m<1.9f){float e=expf(-fmaxf(m-1,0)*8)*.36f*ss(-.9f,.7f,(a*LX+b*LY)/(m>0?m:1));c0+=S->atm.r*e;c1+=S->atm.g*e;c2+=S->atm.b*e;}
   float z=q<1?sqrtf(1-q):0,ra=0,k0=0,k1=0,k2=0,ang=0;int rl=0;
-  if(t&&q<(r1+.05f)*(r1+.05f)){float s=-(P[0]*a+P[1]*b)/nz,r=sqrtf(q+s*s);if(r>r0-.03f&&r<r1+.03f&&!(q<1&&s<z)){float rc[4],pw=dw*fminf(12,fabsf(s)/(r*fabsf(nz))+1);ringat(t,r,pw*.6f,rc);ra=rc[3];
+  if(t&&q<(r1+.05f)*(r1+.05f)){float s=-(P[0]*a+P[1]*b)/nz,r=sqrtf(q+s*s);if(r>r0-.03f&&r<r1+.03f&&!(q<1&&s<z)){float rc[4],pw=dw*fminf(12,fabsf(s)/(r*fabsf(nz))+1);ringat(t,r,pw*.6f,rc);{float k=1-.8f*ss(400,300,i)*ss(215,150,j);for(int c=0;c<4;c++)rc[c]*=k;}ra=rc[3];
    if(ra>.004f){float rr=(r-r0)*RN;rl=rr<0?0:rr>LN-1?LN-1:(int)rr;float g=rr+9-floorf(rr+9)-.5f,tb=sqrtf(fmaxf(0,1-4*g*g)),tu=tb+(.78f-tb)*cl(pw*RN*1.3f-.5f),pl=a*LX+b*LY+s*LZ,p1=a-pl*LX,p2=b-pl*LY,p3=s-pl*LZ,dl=sqrtf(p1*p1+p2*p2+p3*p3),sh=pl<0?.05f+.95f*ss(.97f,1.03f,dl):1,hl=powf(fmaxf(0,(a*LX+b*LY+s*(LZ+.6f))/r*.8f),6)*.3f*tu*sh*ra,f=(.3f+.85f*tu)*sh;if(t==2)f=1.1f*sh;k0=rc[0]*f+hl;k1=rc[1]*f+hl*.95f;k2=rc[2]*f+hl*.88f;ang=atan2f(Z[0]*a+Z[1]*b+Z[2]*s,X[0]*a+X[1]*b+X[2]*s);}}}
   float ed=cl((1-m)*RP+.5f);uint32_t bg=gm(c0*(1-ra))|gm(c1*(1-ra))<<8|gm(c2*(1-ra))<<16,ad=0;uint16_t u_=0,v_=0,s_=0;
   if(ed>0){float A=X[0]*a+X[1]*b+X[2]*z,Py=P[0]*a+P[1]*b+P[2]*z,Pz=Z[0]*a+Z[1]*b+Z[2]*z;Py=Py<-1?-1:Py>1?1:Py;float la=asinf(Py),lr=la*ln,g=(lr-floorf(lr)-.5f)*ss(.08f,.5f,z),gf=g*.75f,nl=sqrtf(1+2*Py*gf+gf*gf),pL=a*LX+b*LY+z*LZ,ndl=(pL+gf*Ly)/nl,df=ss(-.12f,1,ndl),sd=0,k=fabsf(Ly)>1e-3f?-Py/Ly:-1;
@@ -208,7 +208,7 @@ static float faccia(int n){static const double Q[8][2]={{329.5988,6.1385108},{16
  double w=fmod(Q[n][0]+Q[n][1]*secoli()*36525,360)*M_PI/180;float a=(SK[n].ra+90)*DEG,ce=cosf(23.4393f*DEG),se=sinf(23.4393f*DEG),x=cosf(a),y=sinf(a),N_[3]={x,-y*se,-y*ce},K[3],m[3];crs(ax[n][1],N_,K);for(int c=0;c<3;c++)m[c]=N_[c]*cosf(w)+K[c]*sinf(w);
  return PI-atan2f(m[0]*ax[n][2][0]+m[1]*ax[n][2][1]+m[2]*ax[n][2][2],m[0]*ax[n][0][0]+m[1]*ax[n][0][1]+m[2]*ax[n][0][2]);}
 static void fronte(){spin=faccia(sk);}
-static void dress(int n){sk=n;float e0=EL0;EL0=VE[n]+VL;EL0=EL0>1.4f?1.4f:EL0<-1.2f?-1.2f:EL0;DELTA=VD[n];el+=EL0-e0;RP=SK[n].rp;RN=RP/5.6f;vs=SK[n].giro;int t=SK[n].anelli;for(int l=0;l<LN;l++)LS[l]=powf(1.4f/((t?RI[t]:1)+(l+.5f)/RN),1.5f)*1.25f;build(1);fronte();}
+static void dress(int n){sk=n;float e0=EL0;EL0=VE[n]+VL;EL0=EL0>1.4f?1.4f:EL0<-1.2f?-1.2f:EL0;DELTA=VD[n];el+=EL0-e0;RP=135*powf(SK[n].km/6371,.29f);RN=RP/5.6f;vs=SK[n].giro;int t=SK[n].anelli;for(int l=0;l<LN;l++)LS[l]=powf(1.4f/((t?RI[t]:1)+(l+.5f)/RN),1.5f)*1.25f;build(1);fronte();}
 
 // ---- display (DRM) ----
 struct cd{uint32_t h,w,bpp,flags,handle,pitch;uint64_t size;};struct md{uint32_t handle,pad;uint64_t off;};struct fbc{uint32_t id,w,h,pitch,bpp,depth,handle;};

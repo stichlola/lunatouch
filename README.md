@@ -28,7 +28,7 @@ LunaTouch is a mod for [HelixScreen](https://github.com/prestonbrown/helixscreen
 - **8 languages**, following HelixScreen: English, Italian, German, French, Spanish, Portuguese, Polish, Russian
 - **Light:** about 15% of one core at rest on a Sovol SV08, at the lowest priority, so Klipper always comes first. While you drag, it uses most of one core
 
-Honest note: distances and sizes are compressed. At true scale the planets would be invisible dots.
+Honest note: the orbits are to scale, the sizes are not. The planets keep their real order, but the differences are softened: the real Jupiter is 11 times as wide as Earth, here it is twice. The Sun and the distant planets are enlarged so you can see them, and the Moon is closer than in reality.
 
 ## Requirements
 
