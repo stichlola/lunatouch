@@ -26,7 +26,7 @@ LunaTouch is a mod for [HelixScreen](https://github.com/prestonbrown/helixscreen
 - **Turn it with a finger.** Tap anywhere else to go back to the printer
 - **Its own settings page** (gear icon): how often the planet changes, camera view, real-time or sped-up spin
 - **8 languages**, following HelixScreen: English, Italian, German, French, Spanish, Portuguese, Polish, Russian
-- **Light:** about 14% of one core at rest on a Sovol SV08, at the lowest priority, so Klipper always comes first. While you drag, it uses most of one core
+- **Light:** about 15% of one core at rest on a Sovol SV08, at the lowest priority, so Klipper always comes first. While you drag, it uses most of one core
 
 Honest note: distances and sizes are compressed. At true scale the planets would be invisible dots.
 
